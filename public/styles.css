@@ -1,0 +1,120 @@
+/*
+  Shared design for every page.
+  To change the colours, edit the values at the top.
+*/
+
+:root {
+  --green: #166534;      /* main accent: dark green (7:1 contrast on white) */
+  --green-soft: #e7f2ea; /* pale green behind the icon and the divider line */
+  --text: #1f2937;       /* main text: near-black */
+  --muted: #4b5563;      /* smaller text: dark grey */
+  --page: #f3f6f4;       /* page background */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* The white panel in the middle of the screen */
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 30rem;
+  padding: 2.25rem 1.5rem 1.75rem;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+/* Green band across the top of the panel */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  background: var(--green);
+}
+
+/* Green pin in a pale green circle */
+.icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  padding: 0.875rem;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* "THIS DEVICE BELONGS IN" */
+.label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--muted);
+}
+
+/* The location name, e.g. "SEWING" */
+.location {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: clamp(2rem, 10vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--green);
+  overflow-wrap: break-word;
+}
+
+.message {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--green-soft);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.thanks {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
